@@ -6,12 +6,14 @@ Read this before building, installing or changing anything here. The commands ar
 
 Four independent macOS applications. Nothing is shared between them, and none needs another.
 
-| Folder | Application | Language | Runs on |
+| Folder | Application | Language | Minimum set in the build, untested |
 |---|---|---|---|
 | `SESSION` | Work in 30-minute sessions, with a checklist | Rust and Tauri, plain web views | macOS 12 or later |
 | `CAPTURE` | Quick notes from any app | Swift | macOS 13 or later |
 | `SORT` | Files loose files after approval | Swift | macOS 13 or later |
 | `CLIP` | Clipboard history | Swift | macOS 13 or later |
+
+What has been checked, and what has not, is in [VALIDATION.md](VALIDATION.md).
 
 Each folder has its own README, with use, data, limits and tests. Read the one of the application you install.
 

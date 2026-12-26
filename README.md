@@ -19,6 +19,8 @@ There are no ready-made downloads: each application is built on the Mac that use
 
 **With a coding agent, if you prefer.** Give it the address of this repository and name the application, for example: "Read AGENTS.md in this repository, then build and install CAPTURE." It follows the same steps.
 
+**Status.** Built and tested on one Mac only, with macOS 15.6.1. A complete installation in a new account is still to be checked: see [what has been checked](VALIDATION.md).
+
 ## Privacy
 
 All four work on your Mac only. None has network code or telemetry. The data is in `~/Library/Application Support` and is not encrypted by the applications. CLIP keeps what you copy: read [its limits](CLIP/README.md#privacy) first.
