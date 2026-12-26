@@ -13,7 +13,7 @@ cd macos-utilities
 
 - An Apple silicon Mac. Intel is untested.
 - `CAPTURE`, `SORT`, `CLIP`: the Xcode Command Line Tools (`xcode-select --install`) and nothing else. `CLIP` needs the macOS 15.4 SDK or later to build, `CAPTURE` the macOS 15 SDK. Check with `xcrun --show-sdk-version`.
-- `SESSION`: the Command Line Tools, Rust 1.89 or later, and Node.js. The first build downloads Rust packages and the Tauri command line.
+- `SESSION`: the Command Line Tools, Rust 1.89 or later, from [rustup.rs](https://rustup.rs), and Node.js, from [nodejs.org](https://nodejs.org). Open a new Terminal window after installing them; `cargo --version` and `npx --version` should both answer. The first build downloads Rust packages and the Tauri command line, takes several minutes and needs about 1 GB of free space.
 
 Built and tested on macOS 15.6.1 with Swift 6.1.2. Older and newer versions of macOS are untested.
 
