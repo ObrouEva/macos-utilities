@@ -1,0 +1,27 @@
+# Build output
+target/
+dist/
+**/src-tauri/gen/
+node_modules/
+*.app
+*.dmg
+
+# Personal data
+*.db
+*.db-*
+*.sqlite*
+session-backup-*.json
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*.p8
+*.p12
+
+# Local
+.DS_Store
+.vscode/
+.idea/
+*.log

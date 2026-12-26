@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+dist/
+
+# Personal data
+rules.json

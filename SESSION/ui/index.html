@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SESSION</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="dashboard.js"></script>
+</head>
+<body>
+<nav data-tauri-drag-region>
+  <h1 data-tauri-drag-region>SESSION</h1>
+  <span id="date" class="quiet" data-tauri-drag-region></span>
+  <span id="status" class="quiet num" data-tauri-drag-region></span>
+  <button id="go-widget">Widget</button>
+  <button id="go-archive">Archive</button>
+  <button id="go-settings">Settings</button>
+</nav>
+<p id="gap" class="gap" role="status" hidden><span></span><button id="gap-keep">Keep it</button><button id="gap-discard">Don’t count it</button></p>
+
+<div id="dashboard" class="page">
+  <section class="stats" aria-label="Today">
+    <div><span class="num" id="stat-focus"></span><span class="label">Focus today</span></div>
+    <div><span class="num" id="stat-streak"></span><span class="label">Uninterrupted</span></div>
+    <div><span class="num" id="stat-sessions"></span><span class="label">Sessions completed</span></div>
+    <div><span class="num" id="stat-done"></span><span class="label">Accomplishments</span></div>
+  </section>
+  <section id="timeline" class="timeline" aria-label="Today's sessions"></section>
+
+  <main>
+    <section class="left" aria-label="Timer">
+      <div class="dial">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <g id="ticks"></g>
+          <circle class="track" cx="200" cy="200" r="178"/>
+          <circle class="arc" id="arc" cx="200" cy="200" r="178" pathLength="1" transform="rotate(-90 200 200)"/>
+        </svg>
+        <div class="dial-text">
+          <span id="dial-session" class="label"></span>
+          <span id="countdown" class="num" role="timer">30:00</span>
+          <span id="dial-sub" class="label num"></span>
+        </div>
+      </div>
+      <div class="controls"><button id="toggle" class="primary">Start</button><button id="end" hidden>End</button></div>
+      <input id="intention" class="intention" placeholder="Intention, if any" aria-label="Session intention, optional" autocomplete="off" maxlength="300">
+      <p id="continuous" class="label"></p>
+    </section>
+
+    <section class="right" aria-label="Checklist">
+      <h2>Checklist</h2>
+      <div class="scroll" id="scroll"><ul id="open"></ul></div>
+      <form id="task-form" class="entry">
+        <input id="task-input" placeholder="Add anything" aria-label="Add to checklist" autocomplete="off">
+        <button type="button" id="task-done" title="Add as something already done (Shift+Enter)">Already done</button>
+      </form>
+      <div id="finished" class="finished"><h2>Completed this session</h2><ul id="done"></ul></div>
+    </section>
+  </main>
+
+  <div class="two">
+    <section aria-label="Insights and discoveries">
+      <h2>Insights and discoveries</h2>
+      <ul id="notes"></ul>
+      <form id="note-form" class="entry"><textarea id="note-input" rows="1" placeholder="An idea, a discovery, a decision, an observation" aria-label="Add an insight"></textarea></form>
+    </section>
+    <section aria-label="Focus overview">
+      <div class="head">
+        <h2 id="chart-title"></h2>
+        <div class="tabs" id="chart-tabs"><button data-mode="week">Week</button><button data-mode="month">Month</button></div>
+        <button id="chart-prev" aria-label="Previous">‹</button><button id="chart-next" aria-label="Next">›</button>
+      </div>
+      <p id="chart-sum" class="quiet num"></p>
+      <div id="chart" class="chart"></div>
+    </section>
+  </div>
+
+  <section aria-label="Recent sessions" class="recent">
+    <div class="head"><h2>Recent sessions</h2><button id="all-sessions">Open archive</button></div>
+    <div id="recent"></div>
+  </section>
+</div>
+
+<div id="archive" class="page" hidden>
+  <div class="archive-bar">
+    <button id="back">‹ Dashboard</button>
+    <div class="tabs" id="period-tabs"><button data-mode="day">Day</button><button data-mode="week">Week</button><button data-mode="month">Month</button><button data-mode="range">Range</button></div>
+    <div id="stepper"><button id="prev" aria-label="Previous period">‹</button><button id="next" aria-label="Next period">›</button><button id="now">Today</button></div>
+    <div id="range" hidden><input type="date" id="from" aria-label="From"> <span class="quiet">to</span> <input type="date" id="to" aria-label="To"></div>
+    <input id="search" type="search" placeholder="Search everything" aria-label="Search accomplishments and insights" autocomplete="off" spellcheck="false">
+  </div>
+  <h3 id="period"></h3>
+  <section class="stats" id="archive-stats" aria-label="Totals"></section>
+  <div id="results"></div>
+</div>
+
+<dialog id="record" aria-labelledby="record-title"></dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="head"><h3 id="settings-title">Settings</h3><button id="settings-close">Close</button></div>
+  <label class="row"><span>Sound between sessions</span><input type="checkbox" id="set-sound"></label>
+  <label class="row"><span>Hide or restore SESSION from anywhere</span><button id="set-shortcut" class="key" type="button"></button></label>
+  <label class="row"><span>Open the dashboard on</span><select id="set-monitor"><option value="last">Last position</option><option value="left">Left monitor</option><option value="right">Right monitor</option></select></label>
+  <label class="row"><span>Keep the widget beside the dashboard</span><input type="checkbox" id="set-keep"></label>
+  <div class="row"><span>Backup</span><span><button id="export">Export</button><button id="import">Import</button></span></div>
+  <p class="quiet">Everything is stored on this Mac only.</p>
+</dialog>
+<div id="tip" class="tip" hidden></div>
+<div id="toast" class="toast" role="status" hidden><span></span><button>Undo</button></div>
+</body>
+</html>

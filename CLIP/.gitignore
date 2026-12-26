@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+dist/
+
+# Personal data
+clip.db*
+images/
+thumbnails/

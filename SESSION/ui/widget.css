@@ -1,0 +1,72 @@
+/* Monochrome. Type, alignment and hairlines do all the work. */
+:root {
+  --bg: #171717; --text: #ebe9e4; --muted: #8c8b88; --line: #2c2c2b; --faint: #4a4a48;
+  font: 400 13px/18px -apple-system, "SF Pro Text", system-ui, sans-serif;
+  color: var(--text); background: var(--bg); color-scheme: dark;
+  -webkit-user-select: none; user-select: none; cursor: default;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; }
+button, input { font: inherit; color: inherit; background: none; border: 0; outline: none; }
+button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+ul { list-style: none; }
+.num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+header { display: flex; align-items: center; gap: 16px; height: 30px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--muted); flex: none; }
+header .num { flex: 1; font-size: 11px; }
+.name { font-weight: 500; letter-spacing: .08em; }
+header button { color: var(--muted); height: 30px; }
+header button:hover, .notice button:hover { color: var(--text); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 206px 1fr; }
+.timer { padding: 14px 18px 14px 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+#countdown { font-size: 57px; line-height: 60px; font-weight: 300; letter-spacing: -.045em; margin-left: -3px; }
+.paused #countdown { color: var(--muted); }
+.line { height: 1px; background: var(--faint); margin-top: 12px; }
+#line { height: 1px; width: 0; background: var(--text); }
+.tally { display: flex; gap: 10px; margin-top: 10px; }
+.marks { flex: 1; display: flex; flex-wrap: wrap; gap: 3px; padding-top: 6px; max-height: 38px; overflow: hidden; }
+#count { font-size: 11px; color: var(--muted); }
+.mark { width: 12px; height: 5px; background: var(--text); }
+.mark.partial { background: var(--faint); }
+.mark.active { background: none; box-shadow: inset 0 0 0 1px var(--muted); }
+.controls { margin-top: auto; display: flex; gap: 18px; }
+.controls button { font-size: 13px; padding: 4px 0; }
+#end { color: var(--muted); }
+.controls button:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+
+.list { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding-top: 6px; }
+.scroll::-webkit-scrollbar { width: 5px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--line); }
+.task { display: flex; align-items: flex-start; gap: 9px; padding: 4px 12px 4px 4px; }
+.body { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; cursor: text; outline: none; -webkit-user-select: text; user-select: text; }
+.check { flex: none; width: 11px; height: 11px; margin-top: 4px; border: 1px solid var(--muted); border-radius: 2px; position: relative; }
+.check::before { content: ""; position: absolute; inset: -8px -6px; }
+.check[aria-checked=true] { background: var(--muted); }
+#done .body { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+#done .grip { visibility: hidden; }
+.since { display: none; }
+.grip { flex: none; width: 10px; height: 18px; margin-right: -3px; touch-action: none; position: relative; cursor: grab; }
+.grip::after { content: ""; position: absolute; left: 3px; top: 6px; width: 5px; height: 6px; border-block: 1px solid var(--faint); }
+.del { flex: none; width: 14px; height: 18px; color: var(--muted); font-size: 14px; opacity: 0; }
+li:hover > .del, li:focus-within > .del { opacity: 1; }
+.del:hover { color: var(--text); }
+.dragging { background: #202020; }
+.is-dragging * { cursor: grabbing !important; }
+
+form { flex: none; padding: 2px 12px 8px 14px; }
+form input { width: 100%; height: 26px; border-bottom: 1px solid var(--line); }
+form input:focus { border-color: var(--muted); }
+::placeholder { color: var(--muted); }
+
+.notice { flex: none; display: flex; gap: 14px; padding: 6px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.notice span { flex: 1; }
+.notice button { color: var(--text); white-space: nowrap; }
+
+@media (max-width: 520px) {
+  main { grid-template-columns: 164px 1fr; }
+  #countdown { font-size: 44px; line-height: 48px; }
+}

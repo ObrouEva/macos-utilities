@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SESSION</title>
+<link rel="stylesheet" href="widget.css">
+<script type="module" src="widget.js"></script>
+</head>
+<body>
+<header>
+  <span class="name">SESSION</span>
+  <span id="focus" class="num" title="Focus today"></span>
+  <button id="expand">Dashboard</button>
+  <button id="hide">Hide</button>
+</header>
+<main>
+  <section class="timer" aria-label="Timer">
+    <div id="countdown" class="num" role="timer">30:00</div>
+    <div class="line" aria-hidden="true"><div id="line"></div></div>
+    <div class="tally"><div id="marks" class="marks" aria-hidden="true"></div><span id="count" class="num"></span></div>
+    <div class="controls">
+      <button id="toggle">Start</button>
+      <button id="end" hidden>End</button>
+    </div>
+  </section>
+  <section class="list" aria-label="Checklist">
+    <div class="scroll" id="scroll">
+      <ul id="open"></ul>
+      <ul id="done"></ul>
+    </div>
+    <form id="task-form"><input id="task-input" placeholder="Add" aria-label="Add to checklist" autocomplete="off" title="Enter to add, Shift+Enter if already done"></form>
+  </section>
+</main>
+<div id="gap" class="notice" hidden><span></span><button id="gap-keep">Keep</button><button id="gap-discard">Don’t count</button></div>
+<div id="toast" class="notice" role="status" hidden><span></span><button>Undo</button></div>
+</body>
+</html>

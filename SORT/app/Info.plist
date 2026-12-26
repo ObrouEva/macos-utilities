@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>SORT</string>
+	<key>CFBundleExecutable</key><string>Sort</string>
+	<key>CFBundleIconFile</key><string>icon</string>
+	<key>CFBundleIdentifier</key><string>local.sort.app</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>SORT</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.1.1</string>
+	<key>CFBundleVersion</key><string>5</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key><string>13.0</string>
+	<key>LSUIElement</key><true/>
+	<key>NSDesktopFolderUsageDescription</key><string>SORT lists the files on your Desktop and moves the ones you approve.</string>
+	<key>NSDocumentsFolderUsageDescription</key><string>SORT moves the files you approve into your folders in Documents.</string>
+	<key>NSDownloadsFolderUsageDescription</key><string>SORT lists the files in Downloads and moves the ones you approve.</string>
+	<key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
