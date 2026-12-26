@@ -16,6 +16,7 @@ As of 26 December 2026, on one Mac: Apple silicon, macOS 15.6.1, Command Line To
 
 ## Still to do, in a new macOS account
 
+- Download the source from GitHub without signing in.
 - Open each application for the first time.
 - SORT and CLIP: run `tools/identity.sh`, then build and install with the certificate it makes.
 - SORT: answer the requests for Downloads, Desktop and Documents, move a file and undo it.
@@ -31,3 +32,5 @@ As of 26 December 2026, on one Mac: Apple silicon, macOS 15.6.1, Command Line To
 - Intel Macs.
 - Older tools than those above, including Rust 1.89 and the oldest SDKs named in the requirements.
 - A Mac without the Command Line Tools at the start.
+- SORT: reading text in images in languages other than French and English.
+- CLIP: the text of a mixed drop in the Claude desktop app, and most other apps that receive a drag. [Where dragging and copying work](CLIP/docs/compatibility.md) says which were tried.

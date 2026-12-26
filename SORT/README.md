@@ -4,6 +4,8 @@ Puts loose files where they belong. A native, local-only macOS app.
 
 *Select, scan, preview, approve, done. No file is moved or renamed until you approve it.*
 
+Installation: [by hand](../INSTALL.md#sort), or [with a coding agent](../AGENTS.md). Tested only on Apple silicon with macOS 15.6.1: see [what has been checked](../VALIDATION.md).
+
 ![Settings](docs/select.png)
 
 ![Preview, with sample files](docs/preview.png)
@@ -89,7 +91,7 @@ The history, choices and rules are in `~/Library/Application Support/local.sort.
 
 ## Build
 
-Requires macOS 13 or later and the Xcode Command Line Tools. There are no other dependencies. Run every command from this folder, `SORT`.
+Set to run on macOS 13 or later; only 15.6.1 is tested. Building requires the Xcode Command Line Tools. There are no other dependencies. Run every command from this folder, `SORT`.
 
 ```sh
 tools/identity.sh     # once on each Mac: the certificate SORT is signed with

@@ -2,12 +2,7 @@
 
 Each application is built on the Mac that uses it, in a few Terminal commands. You need no Apple Developer account and no coding agent. Install only the applications you want: none needs another.
 
-## Get the source
-
-```sh
-git clone https://github.com/ObrouEva/macos-utilities.git
-cd macos-utilities
-```
+Go to: [Requirements](#requirements) · [Get the source](#get-the-source) · [SESSION](#session) · [CAPTURE](#capture) · [SORT](#sort) · [CLIP](#clip) · [Permissions and shortcuts](#permissions-and-shortcuts) · [Updating](#updating) · [Removing](#removing)
 
 ## Requirements
 
@@ -17,41 +12,20 @@ cd macos-utilities
 
 Built on macOS 15.6.1 with Swift 6.1.2, where the core tests pass. Other versions of macOS are untested, and so is a complete installation in a new account: see [what has been checked](VALIDATION.md).
 
+## Get the source
+
+```sh
+git clone https://github.com/ObrouEva/macos-utilities.git
+cd macos-utilities
+```
+
 ## Build and install
 
-Start each block in the folder `macos-utilities`. An application built on the Mac that uses it needs no Apple Developer account, and Gatekeeper does not block it.
+Follow the steps of one application only, or of several, in any order. Start each block in the folder `macos-utilities`; `cd ..` takes you back to it. If the application is already installed, see [Updating](#updating) instead. An application built on the Mac that uses it needs no Apple Developer account, and gets no quarantine mark, so Gatekeeper is not expected to block it. Once installed, it no longer needs the source folder; keep that only for updates.
 
-**CAPTURE**
+### SESSION
 
-```sh
-cd CAPTURE
-tools/build.sh
-mkdir -p ~/Applications
-ditto dist/CAPTURE.app ~/Applications/CAPTURE.app
-open ~/Applications/CAPTURE.app
-```
-
-**SORT**
-
-```sh
-cd SORT
-tools/identity.sh
-tools/build.sh
-tools/install.sh
-open ~/Applications/SORT.app
-```
-
-**CLIP**
-
-```sh
-cd CLIP
-tools/identity.sh
-tools/build.sh
-tools/install.sh
-open ~/Applications/CLIP.app
-```
-
-**SESSION**
+Needs Rust and Node.js: see [Requirements](#requirements).
 
 ```sh
 cd SESSION
@@ -61,7 +35,47 @@ ditto target/release/bundle/macos/SESSION.app ~/Applications/SESSION.app
 open ~/Applications/SESSION.app
 ```
 
-`tools/identity.sh` makes a certificate for this Mac only, in a keychain of its own, with its password in the login keychain. macOS then remembers permissions across updates. Keep that keychain.
+SESSION has an icon in the Dock. `⌃⌥S` hides or shows it.
+
+### CAPTURE
+
+```sh
+cd CAPTURE
+tools/build.sh
+mkdir -p ~/Applications
+ditto dist/CAPTURE.app ~/Applications/CAPTURE.app
+open ~/Applications/CAPTURE.app
+```
+
+CAPTURE has no icon in the Dock and opens no window: look for its icon in the menu bar, or press `⇧⌘S`.
+
+### SORT
+
+```sh
+cd SORT
+tools/identity.sh
+tools/build.sh
+tools/install.sh
+open ~/Applications/SORT.app
+```
+
+`tools/identity.sh` makes a certificate for this Mac only, in a keychain of its own, with its password in the login keychain. It lets macOS recognise the application after an update, so that permissions last. Keep that keychain. This step works on the author's Mac and is not verified in a new account yet.
+
+SORT opens its window and stays in the menu bar, with no icon in the Dock. macOS asks for each folder when SORT first needs it.
+
+### CLIP
+
+```sh
+cd CLIP
+tools/identity.sh
+tools/build.sh
+tools/install.sh
+open ~/Applications/CLIP.app
+```
+
+`tools/identity.sh` makes a certificate for this Mac only, in a keychain of its own, with its password in the login keychain. It lets macOS recognise the application after an update, so that permissions last. Keep that keychain. This step works on the author's Mac and is not verified in a new account yet.
+
+CLIP has no icon in the Dock and opens no window: click its icon in the menu bar, or press `⌃⌥V`. It keeps what you copy from the moment it runs.
 
 ## Permissions and shortcuts
 
@@ -92,3 +106,5 @@ Run `git pull` and quit the application. Your data stays in place. SESSION and C
 ## Removing
 
 Turn off Open at Login in the application, quit it, and move it to the Bin. Data is in `~/Library/Application Support/local.<name>.app`; deleting it cannot be undone.
+
+SORT and CLIP leave their signing certificate behind: a keychain, `local.sort.signing` or `local.clip.signing`, in `~/Library/Keychains`, and its password, an entry of the same name in the login keychain. Remove both, in Keychain Access, only if you will not install the application again.

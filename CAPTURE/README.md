@@ -4,6 +4,8 @@ An external extension of working memory. A native, local-only macOS app.
 
 *One shortcut. One field. One searchable history. Capturing a thought never creates an obligation to process it.*
 
+Installation: [by hand](../INSTALL.md#capture), or [with a coding agent](../AGENTS.md). Tested only on Apple silicon with macOS 15.6.1: see [what has been checked](../VALIDATION.md).
+
 ![Capture window, with sample text](docs/capture.png)
 
 ![History, with sample data](docs/history.png)
@@ -55,7 +57,7 @@ Do not put `capture-v1-….db` in the place of `capture.db`: what you captured s
 
 ## Build
 
-Requires macOS 13 or later and the Xcode Command Line Tools with the macOS 15 SDK or later. There are no other dependencies. Run every command from this folder, `CAPTURE`.
+Set to run on macOS 13 or later; only 15.6.1 is tested. Building requires the Xcode Command Line Tools with the macOS 15 SDK or later. There are no other dependencies. Run every command from this folder, `CAPTURE`.
 
 ```sh
 tools/build.sh

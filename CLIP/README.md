@@ -4,6 +4,8 @@ A searchable memory for the clipboard. A native, local-only macOS app.
 
 *One shortcut brings back anything copied before. Nothing leaves this Mac.*
 
+Installation: [by hand](../INSTALL.md#clip), or [with a coding agent](../AGENTS.md). Tested only on Apple silicon with macOS 15.6.1: see [what has been checked](../VALIDATION.md).
+
 ![History, with sample data](docs/history.png)
 
 ![Preview of an image, with sample data](docs/preview.png)
@@ -114,7 +116,7 @@ Both can be changed in Settings. While CLIP runs, they come before the shortcuts
 
 ## Build
 
-Requires macOS 13 or later and the Xcode Command Line Tools with the macOS 15.4 SDK or later. There are no other dependencies. Run every command from this folder, `CLIP`.
+Set to run on macOS 13 or later; only 15.6.1 is tested. Building requires the Xcode Command Line Tools with the macOS 15.4 SDK or later. There are no other dependencies. Run every command from this folder, `CLIP`.
 
 ```sh
 tools/identity.sh    # once: a certificate for this Mac only
